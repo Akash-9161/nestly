@@ -142,7 +142,7 @@ function matchMemberByName(candidate: string | null, members: PublicUser[]): Pub
 
 export async function extractTaskWithAI(ctx: ExtractTaskContext): Promise<AIExtractionResult> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  const model = process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash';
+  const model = process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite';
   const now = ctx.now ?? new Date();
   const local = getLocalDateParts(now, ctx.timezone || ctx.currentUser.timezone || 'UTC');
 
