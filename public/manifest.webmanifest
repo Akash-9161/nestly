@@ -1,0 +1,43 @@
+{
+  "name": "Nestly — Family chats in. To-dos out.",
+  "short_name": "Nestly",
+  "description": "Turn everyday family chats into shared tasks, assignments, and timely reminders.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F8F8F4",
+  "theme_color": "#244C3A",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    {
+      "src": "/nestly-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Create Task",
+      "short_name": "New Task",
+      "url": "/?action=new",
+      "icons": [{ "src": "/nestly-icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Shared Tasks",
+      "short_name": "Tasks",
+      "url": "/?view=tasks",
+      "icons": [{ "src": "/nestly-icon.svg", "sizes": "any" }]
+    }
+  ],
+  "share_target": {
+    "action": "/?share=1",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}
