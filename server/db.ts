@@ -1,4 +1,4 @@
-import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
+import type { DatabaseSync as DatabaseSyncType, SQLInputValue } from 'node:sqlite';
 import { createClient, type Client, type InValue } from '@libsql/client/http';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -44,14 +44,20 @@ export interface SqlDriver {
 
 class LocalSqliteDriver implements SqlDriver {
   kind: 'sqlite' = 'sqlite';
-  private db: DatabaseSync;
+  private db: DatabaseSyncType;
 
-  constructor(dbPath: string) {
+  private constructor(db: DatabaseSyncType) {
+    this.db = db;
+  }
+
+  static async open(dbPath: string): Promise<LocalSqliteDriver> {
     if (dbPath !== ':memory:') {
       fs.mkdirSync(path.dirname(dbPath), { recursive: true });
     }
-    this.db = new DatabaseSync(dbPath);
-    this.db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+    const { DatabaseSync } = await import('node:sqlite');
+    const db = new DatabaseSync(dbPath);
+    db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+    return new LocalSqliteDriver(db);
   }
 
   async exec(sql: string): Promise<void> {
@@ -124,7 +130,7 @@ export class NestlyDatabase {
   }): Promise<NestlyDatabase> {
     const driver = options.tursoUrl?.trim()
       ? new TursoDriver(options.tursoUrl.trim(), options.tursoAuthToken?.trim())
-      : new LocalSqliteDriver(options.dbPath || ':memory:');
+      : await LocalSqliteDriver.open(options.dbPath || ':memory:');
     const instance = new NestlyDatabase(driver);
     await instance.migrate();
     return instance;

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createNestlyApp } from './app.ts';
 import { NestlyDatabase } from './db.ts';
 
@@ -20,7 +21,8 @@ function loadEnvFile(filePath: string): void {
 }
 
 async function main() {
-  const rootDir = path.resolve(import.meta.dirname, '..');
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const rootDir = path.resolve(__dirname, '..');
   loadEnvFile(path.join(rootDir, '.env'));
 
   const port = Number(process.env.PORT || 8787);
